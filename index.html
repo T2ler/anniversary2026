@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Anniversary 🐰💞</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background:#f3b7cc;
+  text-align:center;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* 🎞️ ขอบฟิล์ม */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+  repeating-linear-gradient(
+    to right,
+    black 0px,
+    black 18px,
+    transparent 18px,
+    transparent 70px
+  );
+  background-size:100% 45px;
+  background-position:top, bottom;
+  background-repeat:no-repeat;
+  pointer-events:none;
+}
+
+/* ✨ Light Leak */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at 80% 20%, rgba(255,150,150,0.4), transparent 60%),
+             radial-gradient(circle at 20% 80%, rgba(255,200,150,0.3), transparent 60%);
+  pointer-events:none;
+}
+
+/* Grain effect */
+.grain{
+  position:fixed;
+  inset:0;
+  background-image:url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity:0.15;
+  pointer-events:none;
+}
+
+.container{
+  max-width:500px;
+  margin:100px auto;
+  background:white;
+  border-radius:25px;
+  padding:25px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.3);
+  position:relative;
+  z-index:2;
+}
+
+h1{ color:#ff5e9c; }
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-top:20px;
+}
+
+.card{
+  cursor:pointer;
+  border-radius:15px;
+  overflow:hidden;
+  transition:0.3s;
+}
+.card:hover{ transform:scale(1.05); }
+
+.card img{
+  width:100%;
+  height:140px;
+  object-fit:cover;
+  filter:sepia(10%) contrast(105%) brightness(95%);
+}
+
+.hidden{ display:none; }
+
+.big-img{
+  width:100%;
+  border-radius:20px;
+  filter:sepia(10%) contrast(105%);
+}
+
+.text{
+  margin-top:15px;
+  font-size:16px;
+  color:#ff4d94;
+}
+
+button{
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ff69a6;
+  color:white;
+  cursor:pointer;
+}
+
+.bunny{
+  font-size:40px;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="grain"></div>
+
+<!-- 🎵 YouTube 4 เพลง เล่นวน -->
+<div style="width:0;height:0;overflow:hidden;">
+<iframe id="ytplayer"
+src="https://www.youtube.com/embed/lqWP-nJF0kA?playlist=lqWP-nJF0kA,WqXwmzSHsJk,KWt0sSMr1hw,XdzuNMlTC2U&loop=1"
+frameborder="0"
+allow="autoplay">
+</iframe>
+</div>
+
+<div class="container">
+
+<div id="page1">
+<h1>Happy Anniversary 🐰💞</h1>
+<div class="bunny">🐰💗🐰</div>
+
+<button onclick="playMusic()">กดเพื่อเปิดเพลง 💕</button>
+
+<div class="grid">
+  <div class="card" onclick="showPage(1)">
+    <img src="img1.jpg">
+  </div>
+  <div class="card" onclick="showPage(2)">
+    <img src="img2.jpg">
+  </div>
+  <div class="card" onclick="showPage(3)">
+    <img src="img3.jpg">
+  </div>
+  <div class="card" onclick="showPage(4)">
+    <img src="img4.jpg">
+  </div>
+</div>
+</div>
+
+<div id="page2" class="hidden">
+  <img id="bigImage" class="big-img">
+  <div id="text" class="text"></div>
+  <div class="bunny">🐰💕🐰</div>
+  <button onclick="goBack()">ย้อนกลับเลือกใหม่</button>
+</div>
+
+</div>
+
+<script>
+function playMusic(){
+  let iframe = document.getElementById("ytplayer");
+  iframe.src += "&autoplay=1";
+}
+
+function showPage(num){
+document.getElementById("page1").classList.add("hidden");
+document.getElementById("page2").classList.remove("hidden");
+
+let img=document.getElementById("bigImage");
+let text=document.getElementById("text");
+
+if(num==1){
+img.src="img1.jpg";
+text.innerHTML="ครั้งแรกของการที่เบ๊บตกหลุมที่เราขุดไว้ จับมือไว้แน่นไม่ปล่อยหรอก 💞";
+}
+if(num==2){
+img.src="img2.jpg";
+text.innerHTML="first concert ที่ไปด้วยกัน สนุกมากก 🎶💕";
+}
+if(num==3){
+img.src="img3.jpg";
+text.innerHTML="ปีแรกที่ไปฉลองวันครบรอบ ขอบคุณนะคะ ที่มาเข้าเป็น My Valentine day 💖";
+}
+if(num==4){
+img.src="img4.jpg";
+text.innerHTML="อยู่ด้วยกันไปนานๆนะคะ กาตุ่ยย 🐰💞";
+}
+}
+
+function goBack(){
+document.getElementById("page1").classList.remove("hidden");
+document.getElementById("page2").classList.add("hidden");
+}
+</script>
+
+</body>
+</html>
